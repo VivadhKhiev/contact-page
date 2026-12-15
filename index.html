@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2230; --muted:#5d6678; --accent:#3b5bdb; --border:#d5d9e2; --ok:#1a7f4b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --card:#1b2030; --text:#e8ebf2; --muted:#9aa3b5; --accent:#7c93ff; --border:#2e354a; --ok:#4cc38a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:1.5rem;
+         background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { width:100%; max-width:30rem; background:var(--card); border:1px solid var(--border);
+         border-radius:12px; padding:2rem; box-shadow:0 4px 18px rgba(0,0,0,.06); }
+  h1 { margin:0 0 .25rem; font-size:1.6rem; }
+  p.lead { margin:0 0 1.5rem; color:var(--muted); }
+  label { display:block; margin-bottom:1rem; font-weight:600; font-size:.9rem; }
+  input, textarea { width:100%; margin-top:.35rem; padding:.65rem .75rem; font:inherit; color:inherit;
+         background:transparent; border:1px solid var(--border); border-radius:8px; }
+  input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  textarea { min-height:7rem; resize:vertical; }
+  button { width:100%; padding:.75rem; font:inherit; font-weight:600; color:#fff; background:var(--accent);
+         border:0; border-radius:8px; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  #status { margin-top:1rem; min-height:1.5rem; color:var(--ok); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Get in touch</h1>
+  <p class="lead">Send a message and we'll get back to you.</p>
+  <form id="contact" novalidate>
+    <label>Name
+      <input type="text" name="name" required autocomplete="name">
+    </label>
+    <label>Email
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label>Message
+      <textarea name="message" required></textarea>
+    </label>
+    <button type="submit">Send message</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+</main>
+<script>
+  const form = document.getElementById('contact');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    // No backend yet: replace this with a fetch() to your form endpoint.
+    status.textContent = 'Thanks, ' + form.name.value.trim() + '! Your message was received.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
