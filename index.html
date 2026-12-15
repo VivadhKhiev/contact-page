@@ -46,14 +46,41 @@
   </form>
 </main>
 <script>
+  // Replace YOUR_FORM_ID with the ID from https://formspree.io (the part after /f/).
+  const ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
   const form = document.getElementById('contact');
   const status = document.getElementById('status');
-  form.addEventListener('submit', e => {
+  const button = form.querySelector('button');
+
+  function show(msg, ok) {
+    status.textContent = msg;
+    status.style.color = ok ? 'var(--ok)' : '#d6336c';
+  }
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    // No backend yet: replace this with a fetch() to your form endpoint.
-    status.textContent = 'Thanks, ' + form.name.value.trim() + '! Your message was received.';
-    form.reset();
+    if (ENDPOINT.includes('YOUR_FORM_ID')) { show('Form is not configured yet: set ENDPOINT in index.html.', false); return; }
+    button.disabled = true;
+    show('Sending...', true);
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (res.ok) {
+        show('Thanks, ' + form.name.value.trim() + '! Your message was sent.', true);
+        form.reset();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        show((data.errors && data.errors.map(x => x.message).join(', ')) || 'Something went wrong. Please try again.', false);
+      }
+    } catch (err) {
+      show('Network error. Please try again.', false);
+    } finally {
+      button.disabled = false;
+    }
   });
 </script>
 </body>

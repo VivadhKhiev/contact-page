@@ -2,5 +2,5 @@
 
 A single-file HTML contact page. Open `index.html` in a browser.
 
-The form validates input client-side only. To receive messages, point the
-submit handler in `index.html` at a form backend (e.g. via `fetch()`).
+Submissions are sent to [Formspree](https://formspree.io). Create a form there,
+then set `ENDPOINT` in `index.html` to `https://formspree.io/f/<your-form-id>`.
